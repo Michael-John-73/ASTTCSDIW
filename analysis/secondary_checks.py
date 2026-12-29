@@ -1,4 +1,4 @@
-"""Reproduce Table 9 with no individual records, model or images."""
+"""Reproduce Table 5 with no individual records, model or images."""
 import csv, json
 from pathlib import Path
 import numpy as np

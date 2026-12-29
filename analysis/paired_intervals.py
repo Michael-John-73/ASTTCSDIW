@@ -122,7 +122,7 @@ counts = {field:[sum(int(byarm[a,c][field]) for a,c in zip(seq,order)) for seq i
 for label,field in [("V","recovered"),("detect","detected")]:
     a,b=counts[field]
     check(100*(b-a)/14526,results[label]["all"]["mean_pp"])
-# Table 8. Expected routing is conditioned on the actual route.
+# Table 9. Expected routing is conditioned on the actual route.
 # Compute all three rows from the measured recovery counts, independent of the
 # moment coefficients above. The same forecast is sent to both reduced policies.
 M = sum(int(byarm["G1", c]["n"]) for c in order)

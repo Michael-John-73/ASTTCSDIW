@@ -1,6 +1,6 @@
 # Analysis records
 
-These paths are relative to the analysis directory. Run the top-level verification script before rebuilding any plots. Table numbering follows the revised article. The added strength analysis is documented separately in REPRODUCE.md at the project root.
+These paths are relative to the analysis directory. Run the top-level verification script before rebuilding any plots. Table numbering follows the revised article. The five secondary contrasts are in Table 5, the key strata in Table 6, the routing scenarios in Tables 7–8, and the storage comparison in Table 9. The added strength analysis is documented separately in REPRODUCE.md at the project root.
 
 
 - design.json contains selected fields from the analysis specification frozen before evaluation, plus software identifiers, training settings and hashes of the original inputs. Only key indices are used.
@@ -35,6 +35,16 @@ The script uses the standard library. It reads the included aggregate files and 
 - The guided resize contrast is the sum of the unguided schedule change and two signed guidance differences. Only signed counts are added. The four terms in guidance.bridge_counts include the combined-route increment last. The switches refer to separate route observations, not unique people or prompts.
 - branch_costs accounts for shared gradient targets once within each key. The costs sum recorded training components. The alternate policies were evaluated by recombining existing outcomes, without timing a new deployment.
 
+## Table 5. Secondary recovery comparisons
+
+Run `python secondary_checks.py` from the analysis directory and compare stdout with secondary_checks.json. This calculation uses only aggregate data and does not write figures. The reported changes are the first policy or configuration minus the reference. Each pp_95 array lists the estimate and the lower and upper limits in percentage points. The five contrasts are exploratory, with no correction for multiplicity or policy selection. They do not change the primary decisions.
+
+1. joint_detection.json gives a 3 by 3 table per fixed key and route. Rows refer to G1, columns to the selected G1/G0/H1 policy, in the state order supplied in the file. The lower-right 2 by 2 block is the common detection set. A detected but incomplete outcome can include a tie. The x_y_frequency entries count sources by (x, y, frequency). Here y counts jointly detected routes and x sums the selected minus fixed recovery indicators on those routes for that source. Sources with y equal to zero remain in the variance calculation. Divide the pooled sum of x by the pooled sum of y to get the difference d. For the linearized standard error, use source scores (x - d*y)/mean(y), with mean(y) across all sources. The histogram preserves dependence across routes. Marginal detection rates alone would be insufficient.
+2. For the known-route comparison of G1/G0/H1 with G1/H0/G1, compute the source contrast (G0r - H0r + H1d)/3 from paired_moments.json, including cross-products. Each of those three columns already subtracts G1 on its route. The two policies use different amounts of storage. The default G1 retains guidance in both.
+3. For G0 minus H0 on each route, read the three key-specific paired tables from counts.csv. For each key the sum of the signed source differences is n10 - n01 and their sum of squares is n10 + n01. Only the point estimates average to T. The interval for T uses the original within-source covariance and adjusted coverage.
+
+For all five estimates, sum the three within-key sample variances of the source scores, divide by 9 times 1,614, and take the square root. Use the 0.975 quantile of Student's t distribution with 1,613 degrees of freedom. The unit of uncertainty is a source, including when a denominator counts source-route pairs.
+
 ## Paired intervals and the data behind Table S1
 
 Run the additional calculation from the extracted folder.
@@ -62,7 +72,7 @@ The primary intervals for J, R, V, W and T preserve the original error allocatio
 
 The first and second scripts are also usable with the new files present. Running paired_intervals.py alone requires SciPy and no figure generation.
 
-### Table 8. Choosing one additional decoder
+### Table 9. Choosing one additional decoder
 
 Run the same paired_intervals.py command above. It reports the equal-storage scenarios in table9 and their paired results in results under resize_minus_combined_exact, resize_minus_combined_forward and resize_minus_combined_reverse. Entries are exploratory, with two-sided, unadjusted 95% t intervals. Each policy uses the G1 default and one extra decoder per key. The resize policy uses G0 only for a resize forecast. The combined policy uses H1 only for a combined forecast. Both use the same forecast on each request.
 
@@ -70,16 +80,6 @@ Run the same paired_intervals.py command above. It reports the equal-storage sce
 - Each reduced policy uses its extra decoder on one third of requests under these balanced models. Equal storage does not fix mean input quality. The quality differences are the signed differences of two policy means before transformation. Costs include setup, shared guidance once per key, updates and saving. They omit serving costs.
 - For equal actual and anticipated route frequencies, common accuracy q = 0.80 and forecasts independent of potential outcomes within each actual route, let lambda be the forward share of errors. The intercept of each expected count is the reverse case and the slope is forward minus reverse. The four lines describe the resize switch, the combined switch, their difference, and their sum. Their zeros are sample estimates. A null entry means no crossing within [0,1]. The fit for the combined switch stays positive on this range, with both endpoint intervals including zero.
 - Forecast accuracy and traffic were specified, not estimated. A different route mix requires the actual route weights and conditional error probabilities. For outcome-dependent mistakes, estimate recovery within actual and forecast route cells. None of the thresholds estimates a service-level requirement, an economic return or a confidence limit.
-
-## Table 9. Secondary recovery comparisons
-
-Run `python secondary_checks.py` from the analysis directory and compare stdout with secondary_checks.json. This calculation uses only aggregate data and does not write figures. The reported changes are the first policy or configuration minus the reference. Each pp_95 array lists the estimate and the lower and upper limits in percentage points. The five contrasts are exploratory, with no correction for multiplicity or policy selection. They do not change the primary decisions.
-
-1. joint_detection.json gives a 3 by 3 table per fixed key and route. Rows refer to G1, columns to the selected G1/G0/H1 policy, in the state order supplied in the file. The lower-right 2 by 2 block is the common detection set. A detected but incomplete outcome can include a tie. The x_y_frequency entries count sources by (x, y, frequency). Here y counts jointly detected routes and x sums the selected minus fixed recovery indicators on those routes for that source. Sources with y equal to zero remain in the variance calculation. Divide the pooled sum of x by the pooled sum of y to get the difference d. For the linearized standard error, use source scores (x - d*y)/mean(y), with mean(y) across all sources. The histogram preserves dependence across routes. Marginal detection rates alone would be insufficient.
-2. For the known-route comparison of G1/G0/H1 with G1/H0/G1, compute the source contrast (G0r - H0r + H1d)/3 from paired_moments.json, including cross-products. Each of those three columns already subtracts G1 on its route. The two policies use different amounts of storage. The default G1 retains guidance in both.
-3. For G0 minus H0 on each route, read the three key-specific paired tables from counts.csv. For each key the sum of the signed source differences is n10 - n01 and their sum of squares is n10 + n01. Only the point estimates average to T. The interval for T uses the original within-source covariance and adjusted coverage.
-
-For all five estimates, sum the three within-key sample variances of the source scores, divide by 9 times 1,614, and take the square root. Use the 0.975 quantile of Student's t distribution with 1,613 degrees of freedom. The unit of uncertainty is a source, including when a denominator counts source-route pairs.
 
 ## Calibration, key strata, processing sequences and measured decoder time
 

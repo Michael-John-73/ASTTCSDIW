@@ -28,15 +28,25 @@ Run from the project root. Use a fresh output directory. Without `--output` the 
 
 ## 3. What the verifier recomputes
 
+The repository and the archive named `ASTTCSDIW_Zenodo.zip` share one layout. Every path below starts at the directory containing README.md. The earlier deposit at [Zenodo](https://doi.org/10.5281/zenodo.25738909) predates the strength follow-up. For the complete analysis, use this release.
+
 | Article item | Data | Executable |
 |---|---|---|
-| Fig. 1, development ranking and pooled accounting | analysis/development_candidates.csv, repeat/data.npz | analysis/uniform_check.py, analysis/repeatability.py |
-| Tables 1–5, Figs. 2–3 | analysis/design.json, counts.csv, effects.csv, fpr.csv, quality.csv | analysis/reproduce.py, analysis/repeatability.py |
-| Tables 6–8, Table S1 | analysis/paired_moments.json, costs.csv | analysis/routing_audit.py, analysis/paired_intervals.py |
-| Tables 9–10 | analysis/joint_detection.json, sensitivity_inputs.json | analysis/secondary_checks.py, analysis/sensitivity.py |
-| Tables 11–12, Fig. 4, Tables S2–S3 | analysis/repeat/ and development data | analysis/repeatability.py, analysis/plot_repeat.py, analysis/engineering.py, analysis/route_detail.py |
-| Table 13 | Literature-based comparison of evaluation designs | No measured ranking |
-| Table S4 and additional-strength results | strength/scores.npz, analysis/repeat/data.npz | strength/analyze.py |
+| Fig. 1 and the decision on development data | analysis/development_candidates.csv, analysis/repeat/data.npz, analysis/repeat/selection.csv | analysis/uniform_check.py, analysis/repeatability.py |
+| Tables 1–4, Fig. 2 | analysis/design.json, analysis/counts.csv, analysis/effects.csv, analysis/fpr.csv, analysis/quality.csv | analysis/reproduce.py, analysis/repeatability.py |
+| Table 5, joint detections, simpler choice and guidance | analysis/joint_detection.json, analysis/paired_moments.json, analysis/counts.csv | analysis/secondary_checks.py |
+| Table 6, contrasts by key | analysis/effects.csv, analysis/repeat/data.npz | analysis/repeatability.py, analysis/sensitivity.py |
+| Tables 7–8, Fig. 3, routing errors | analysis/policies.csv, analysis/counts.csv, analysis/paired_moments.json | analysis/reproduce.py, analysis/routing_audit.py, analysis/paired_intervals.py |
+| Table 9, resource use and equal storage | analysis/costs.csv, analysis/paired_moments.json, analysis/repeat/data.npz | analysis/paired_intervals.py, analysis/engineering.py |
+| Table 10, decoder time | analysis/sensitivity_inputs.json | analysis/sensitivity.py |
+| Tables 11–12, Fig. 4 | analysis/repeat/data.npz, analysis/repeat/selection.csv, analysis/repeat/effects.csv | analysis/repeatability.py, analysis/plot_repeat.py, analysis/engineering.py |
+| Table 13 | Literature comparison | No empirical ranking |
+| Table S1, error direction | analysis/paired_moments.json | analysis/paired_intervals.py |
+| Table S2, refits | analysis/repeat/data.npz, analysis/repeat/effects.csv | analysis/repeatability.py, analysis/uniform_check.py |
+| Table S3, matching components | analysis/repeat/data.npz | analysis/route_detail.py |
+| Table S4, milder settings | strength/scores.npz, analysis/repeat/data.npz | strength/analyze.py |
+
+The secondary comparisons moved from Table 9 to Table 5. The former Tables 5–8 are now Tables 6–9. The linked CSV extracts use the current numbering. These edits leave the paired outcomes, estimates, intervals and decisions unchanged. The primary analysis used S0. The two other training orders, S1 and S2, reused the same sources. Table S4 only concerns S0.
 
 Figure 1 is an explanatory diagram. The check reconstructs its counts. Figures 2, 3 and 4 are replotted from numerical records. See [the data dictionary](analysis/RECORDS.md) and [software information](environment.json). The following command prints only the additional analysis.
 

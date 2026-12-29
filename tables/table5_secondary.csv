@@ -1,0 +1,6 @@
+Comparison,First,Reference,Pairs,First exact,Ref. exact,Net,Diff. (pp),95% lower,95% upper
+Joint detections,Selected,Fixed G1,14259,7029,6708,+321,+2.251,+1.896,+2.607
+All routes,Selected,Simpler,14526,7029,7022,+7,+0.048,-0.195,+0.292
+JPEG,G0,H0,4842,989,990,-1,-0.021,-0.547,+0.506
+Resize,G0,H0,4842,3275,3283,-8,-0.165,-0.452,+0.121
+Resize then JPEG,G0,H0,4842,559,557,+2,+0.041,-0.532,+0.614

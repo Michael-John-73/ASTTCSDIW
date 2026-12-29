@@ -51,9 +51,21 @@ The schedules differ in view count, JPEG approximation, inclusion of a compound 
 
 The release rule produced **7,029** complete recoveries versus **6,708** for G1 across 14,526 source–route pairs, despite 17 fewer detections. The 321 additional recoveries came from pairs detected by both policies. The mean improvement of 2.210 points was smaller than the five-point practical margin. Spatial weighting improved average recovery at a quality cost. The mean contribution of gradient guidance was uncertain.
 
+**Table 5. Exploratory comparisons with known routes.** For JPEG, resizing and resizing followed by JPEG, the selected rule assigns G1/G0/H1 and the simpler rule assigns G1/H0/G1. The first row includes only pairs detected by both policies. The second includes every source–route pair. The remaining rows compare the two schedule 0 configurations on the same sources.
+
+| Comparison | First | Reference | Pairs | First exact | Ref. exact | Net | Diff. (pp) | 95% lower | 95% upper |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Joint detections | Selected | Fixed G1 | 14259 | 7029 | 6708 | +321 | +2.251 | +1.896 | +2.607 |
+| All routes | Selected | Simpler | 14526 | 7029 | 7022 | +7 | +0.048 | −0.195 | +0.292 |
+| JPEG | G0 | H0 | 4842 | 989 | 990 | −1 | −0.021 | −0.547 | +0.506 |
+| Resize | G0 | H0 | 4842 | 3275 | 3283 | −8 | −0.165 | −0.452 | +0.121 |
+| Resize then JPEG | G0 | H0 | 4842 | 559 | 557 | +2 | +0.041 | −0.532 | +0.614 |
+
+Intervals are unadjusted paired 95% intervals. The joint-detection denominator differs from the primary comparison in Table 4. [Download Table 5](tables/table5_secondary.csv).
+
 ## 3. What changes at a different strength?
 
-We reused the original S0 images for H0 and H1. Each new transformation started from the unprocessed marked PNG. JPEG used quality 70 and 4:2:0 subsampling. Bicubic resizing reduced the side to 384 pixels and restored it to 512. No decoder was retrained or reselected.
+S0 denotes the original training order. We reused the marked H0 and H1 images from that order. Each new transformation started from the unprocessed marked PNG. JPEG used quality 70 and 4:2:0 subsampling. Bicubic resizing reduced the side to 384 pixels and restored it to 512. No decoder was retrained or reselected.
 
 **Supplementary Table S4. Additional paired results.** H0 and H1 entries are exact recovery percentages. Differences and 99.5% intervals are in percentage points. The JPEG interval must lie above +5 and the resize interval below −5 for both margins to hold.
 
@@ -70,7 +82,7 @@ The additional checks use 19,368 positive evaluations and 13,250 negative evalua
 
 At fixed decoder use, matching decoders to routes gained 6.63 points over the six-assignment average. Changing the mix of decoder use cost 4.42 points relative to G1. Matching alone therefore overstates the net value of switching.
 
-**Table 8, panel B. Same storage budget, two decoders per key.** We compare G1/G0/G1 with G1/G1/H1. The first reserves the additional decoder for resizing alone. The second reserves it for resizing followed by compression. The differences below subtract the second policy from the first. For true routes JPEG, resize and combined, forward errors predict resize, combined and JPEG. Reverse errors predict combined, JPEG and resize.
+**Table 9, panel B. Same storage budget, two decoders per key.** We compare G1/G0/G1 with G1/G1/H1. The first reserves the additional decoder for resizing alone. The second reserves it for resizing followed by compression. The differences below subtract the second policy from the first. For true routes JPEG, resize and combined, forward errors predict resize, combined and JPEG. Reverse errors predict combined, JPEG and resize.
 
 | Forecast | Expected net recoveries | Difference (pp) | 95% lower | 95% upper |
 | --- | ---: | ---: | ---: | ---: |
@@ -86,11 +98,11 @@ At fixed decoder use, matching decoders to routes gained 6.63 points over the si
 
 **Figure 4.** Two refits changed the order of the same training examples while preserving the sources and keys. A positive gain persisted even though the selected mappings varied. The three orders are dependent.
 
-The [CSV tables](tables/) contain the numerical comparisons shown above. All four manuscript figures are in [figures/](figures/).
+The [CSV tables](tables/) include the [primary effects](tables/table4_primary.csv), [secondary comparisons](tables/table5_secondary.csv), [equal-storage comparison](tables/table9B_equal_storage.csv) and [strength check](tables/tableS4_strength.csv). All four manuscript figures are in [figures/](figures/).
 
 ## 5. Reproduce the calculations
 
-Run these commands in the extracted directory with Python 3.12.10.
+The repository and the accompanying ZIP use the same paths. Start at the directory containing this README. The [release guide](REPRODUCE.md) maps the article tables to the data and scripts. Run these commands with Python 3.12.10.
 
 ```sh
 python -m pip install -r requirements.txt
