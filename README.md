@@ -78,7 +78,7 @@ At fixed decoder use, matching decoders to routes gained 6.63 points over the si
 | Forward, 80% | −38.8 | −0.267 | −0.559 | +0.024 |
 | Reverse, 80% | +77.6 | +0.534 | +0.256 | +0.813 |
 
-<img src="figures/fig3.png" alt="Figure 3. Modeled gain over the fixed decoder as a function of forecast accuracy." width="80%">
+<img src="figures/fig3.png" alt="Figure 3. Modeled gain over the fixed decoder as a function of forecast accuracy." width="60%">
 
 **Figure 3.** With perfectly known routes, the resize specialist was preferable. At the same forecast accuracy, changing the direction of mistakes could reverse the estimated preference. These are calculated scenarios. No live predictor was measured.
 
