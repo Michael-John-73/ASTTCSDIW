@@ -1,0 +1,6 @@
+-r ../requirements.txt
+Pillow==13.0.0
+diffusers==0.31.0
+transformers==4.46.3
+safetensors==0.8.0
+lpips==0.1.4

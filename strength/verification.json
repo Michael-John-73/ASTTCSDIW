@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "count": 25,
+  "max_abs_error": 8.881784197001252e-15,
+  "anonymous_hash": "181a86815c0642b1f02b435d8a54e1602be1835f1b44faec8fbb36312f9f5493",
+  "matched_sources": 4842,
+  "original_inputs_verified": 16309,
+  "rows": 32618,
+  "cells": [
+    [
+      [
+        787,
+        341,
+        30,
+        456
+      ],
+      [
+        150,
+        818,
+        4,
+        642
+      ],
+      [
+        652,
+        465,
+        14,
+        483
+      ]
+    ],
+    [
+      [
+        1441,
+        7,
+        85,
+        81
+      ],
+      [
+        1248,
+        5,
+        88,
+        273
+      ],
+      [
+        1486,
+        4,
+        46,
+        78
+      ]
+    ]
+  ],
+  "decision": "MARGINS_NOT_BOTH_MET"
+}

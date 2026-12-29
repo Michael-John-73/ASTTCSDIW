@@ -1,0 +1,26 @@
+{
+  "aggregate_inputs": {
+    "costs.csv": "f0110020238e1b7377af6d9c6917297e61accb0f77ff3f04daccc33617fffd14",
+    "counts.csv": "a454e89b06ebb07011ec5b15ae2656355b90250050f9bab6348d176b23964501",
+    "effects.csv": "e23d51dbfe6f69b4d2db5a44dd3699567d979b0ab30326c2e8085d66caa10ac7",
+    "fpr.csv": "516257a9c488cdce067b830963c9dbd66e22617632ae2b896793193163668b56",
+    "policies.csv": "c8591dd9f4c82757b5fc7a6357df35a26c555b5b01e1832d471b524c9bab6fb2",
+    "quality.csv": "f29dab60a512683afa8e0d8be52619267367af8d7ab971fc097d6ef9fc7092c6"
+  },
+  "recount_sha256": "16ffe3c7543e2c1be6fbcf0bcb7889bb44461d2b38103f0ff16e3cbba88f1eae",
+  "raw_counts": {
+    "negative": 26500,
+    "positive": 96840,
+    "quality_pairs": 24210,
+    "rows": 123340
+  },
+  "different_event_bytes": 0,
+  "audit": {
+    "differences": 0,
+    "floats": 1377,
+    "max_abs_error": 2.842170943040401e-14,
+    "rounding_only": 132,
+    "table_cells": 7665,
+    "table_rows": 307
+  }
+}

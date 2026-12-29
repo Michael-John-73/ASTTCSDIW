@@ -1,0 +1,132 @@
+{
+  "positive_evaluations": 19368,
+  "negative_evaluations": 13250,
+  "gates_reused": [
+    [
+      0.9496076001652209,
+      31.397513728937277,
+      0.057046308424531525
+    ],
+    [
+      0.9425857083849649,
+      32.118642806886086,
+      0.04821419201095776
+    ]
+  ],
+  "quality_pass": true,
+  "threshold": 36,
+  "interval": 0.995,
+  "cp_tail": 0.003125,
+  "routes": {
+    "JPEG Q70": {
+      "mean_pp": 32.5485336637753,
+      "lower_pp": 30.644104553478602,
+      "upper_pp": 34.452962774072006,
+      "keys_pp": [
+        19.26889714993804,
+        50.43370508054523,
+        27.942998760842624
+      ],
+      "recovered": [
+        1637,
+        3213
+      ],
+      "pct": [
+        33.80834365964478,
+        66.35687732342006
+      ],
+      "detected": [
+        4835,
+        4834
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "cells_H1_first": [
+        1589,
+        1624,
+        48,
+        1581
+      ],
+      "margin_pass": true,
+      "sign_pass": true,
+      "original_pp": 27.22015695993391,
+      "change_from_original_pp": 5.328376703841388
+    },
+    "Resize 0.75x": {
+      "mean_pp": -4.192482445270549,
+      "lower_pp": -5.065220772510203,
+      "upper_pp": -3.3197441180308944,
+      "keys_pp": [
+        -4.83271375464684,
+        -5.1425030978934325,
+        -2.6022304832713754
+      ],
+      "recovered": [
+        4394,
+        4191
+      ],
+      "pct": [
+        90.74762494836844,
+        86.5551425030979
+      ],
+      "detected": [
+        4840,
+        4840
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "cells_H1_first": [
+        4175,
+        16,
+        219,
+        432
+      ],
+      "margin_pass": false,
+      "sign_pass": true,
+      "original_pp": -6.670797191243288,
+      "change_from_original_pp": 2.478314745972739
+    }
+  },
+  "negatives": {
+    "generated": [
+      {
+        "n": 4842,
+        "detected": 2,
+        "upper_pct": 0.2033130146648546,
+        "passed": true,
+        "accepted": 0
+      },
+      {
+        "n": 4842,
+        "detected": 0,
+        "upper_pct": 0.11906002543924998,
+        "passed": true,
+        "accepted": 0
+      }
+    ],
+    "natural": [
+      {
+        "n": 1783,
+        "detected": 1,
+        "upper_pct": 0.44563686694964477,
+        "passed": true,
+        "accepted": 0
+      },
+      {
+        "n": 1783,
+        "detected": 1,
+        "upper_pct": 0.44563686694964477,
+        "passed": true,
+        "accepted": 0
+      }
+    ]
+  },
+  "fpr_pass": true,
+  "direction_supported": true,
+  "both_margins": false,
+  "decision": "MARGINS_NOT_BOTH_MET"
+}

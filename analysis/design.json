@@ -1,0 +1,361 @@
+{
+  "title": "Attack-Specific Trade-offs and Training Configuration Selection in Diffusion Image Watermarking",
+  "arms": [
+    "U0",
+    "H0",
+    "G0",
+    "H1",
+    "G1"
+  ],
+  "conditions": [
+    "clean",
+    "jpeg",
+    "resize",
+    "combined"
+  ],
+  "transforms": [
+    {
+      "id": "clean",
+      "family": "identity",
+      "parameters": {},
+      "design_id": "clean"
+    },
+    {
+      "id": "jpeg",
+      "family": "jpeg",
+      "parameters": {
+        "quality": 50,
+        "subsampling": 2
+      },
+      "design_id": "jpeg_q50"
+    },
+    {
+      "id": "resize",
+      "family": "resize",
+      "parameters": {
+        "side": 256,
+        "restore_side": 512,
+        "interpolation": "PIL_BICUBIC"
+      },
+      "design_id": "resize_256"
+    },
+    {
+      "id": "combined",
+      "family": "combined",
+      "parameters": {
+        "ordered_conditions": [
+          "resize_256",
+          "jpeg_q50"
+        ]
+      },
+      "design_id": "combined_resize_jpeg50"
+    }
+  ],
+  "assignment": {
+    "order": "sha256(UTF8(PAPER7-ID32-v5-KEY| + canonical_source_id)), then id",
+    "key_index": "zero_based_rank mod 3",
+    "unit": "source",
+    "weight": "1/3 per fixed key"
+  },
+  "training": {
+    "updates": 50,
+    "batch": 34,
+    "micro": 2,
+    "accum": 17,
+    "lr": 5e-05,
+    "seed_base": 20261009,
+    "warmup": 10,
+    "tau": 0.125,
+    "loss_weights": [
+      0.75,
+      0.25,
+      1.25,
+      20,
+      20
+    ],
+    "mse_floor": 0.001,
+    "epsilon_G": 0.00784313725490196,
+    "teacher": "fixed per key",
+    "order_by_key": [
+      [
+        "U0",
+        "H0",
+        "G0",
+        "H1",
+        "G1"
+      ],
+      [
+        "H0",
+        "G0",
+        "U0",
+        "G1",
+        "H1"
+      ],
+      [
+        "G0",
+        "U0",
+        "H0",
+        "H1",
+        "G1"
+      ]
+    ]
+  },
+  "gates": {
+    "id_bits": 32,
+    "bits": 48,
+    "threshold": 36,
+    "clean": 0.9,
+    "sensitivity_only": 0.95,
+    "psnr_db_min": 30,
+    "lpips_max": 0.1,
+    "abs_match": [
+      0.02,
+      1,
+      0.01
+    ],
+    "FPR_upper_max": 0.01,
+    "FPR_alpha": 0.025,
+    "cells": 8,
+    "effect_alpha": 0.025,
+    "intervals": 5,
+    "margin": 0.05,
+    "failure_scope": "affected comparison only except common integrity failures",
+    "technical_missing": "HOLD"
+  },
+  "paired_requirements": {
+    "FH1": [
+      [
+        "H1",
+        "H0"
+      ]
+    ],
+    "FH2": [
+      [
+        "G0",
+        "G1"
+      ],
+      [
+        "H1",
+        "G1"
+      ]
+    ],
+    "FH3_W": [
+      [
+        "H0",
+        "U0"
+      ]
+    ],
+    "FH3_G": [
+      [
+        "G0",
+        "H0"
+      ]
+    ]
+  },
+  "policy": {
+    "jpeg": "G1",
+    "resize": "G0",
+    "combined": "H1"
+  },
+  "constant": "G1",
+  "policy_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "intervals": [
+    {
+      "name": "J",
+      "question": "FH1",
+      "terms": [
+        [
+          "H1",
+          "H0",
+          "jpeg",
+          1
+        ]
+      ],
+      "b": 1,
+      "decision": "L>0.05"
+    },
+    {
+      "name": "R",
+      "question": "FH1",
+      "terms": [
+        [
+          "H1",
+          "H0",
+          "resize",
+          1
+        ]
+      ],
+      "b": 1,
+      "decision": "U< -0.05"
+    },
+    {
+      "name": "V",
+      "question": "FH2",
+      "terms": [
+        [
+          "G0",
+          "G1",
+          "resize",
+          0.3333333333333333
+        ],
+        [
+          "H1",
+          "G1",
+          "combined",
+          0.3333333333333333
+        ]
+      ],
+      "b": 0.6666666666666666,
+      "decision": "L>0, practical L>0.05"
+    },
+    {
+      "name": "W",
+      "question": "FH3",
+      "terms": [
+        [
+          "H0",
+          "U0",
+          "jpeg",
+          0.3333333333333333
+        ],
+        [
+          "H0",
+          "U0",
+          "resize",
+          0.3333333333333333
+        ],
+        [
+          "H0",
+          "U0",
+          "combined",
+          0.3333333333333333
+        ]
+      ],
+      "b": 1,
+      "decision": "practical gain L>0.05, exclude gain U<0.05, cost separate"
+    },
+    {
+      "name": "T",
+      "question": "FH3",
+      "terms": [
+        [
+          "G0",
+          "H0",
+          "jpeg",
+          0.3333333333333333
+        ],
+        [
+          "G0",
+          "H0",
+          "resize",
+          0.3333333333333333
+        ],
+        [
+          "G0",
+          "H0",
+          "combined",
+          0.3333333333333333
+        ]
+      ],
+      "b": 1,
+      "decision": "practical gain L>0.05, exclude gain U<0.05, cost separate"
+    }
+  ],
+  "method": {
+    "tail": 0.0025,
+    "df": "N/3-1",
+    "SE": "sqrt(sum(s_k^2)/(9*n))",
+    "low_variance_threshold_SE2": 1e-20,
+    "fallback": "Hoeffding b*sqrt(2*ln(400)/N)",
+    "fpr": "Clopper-Pearson one-sided, alpha=0.003125"
+  },
+  "sample_plan": {
+    "FH1": 3426,
+    "FH2": 4842,
+    "FH3": 4794
+  },
+  "generation": {
+    "scheduler": "DDIM",
+    "steps": 50,
+    "cfg": 7.5,
+    "eta": 0,
+    "latent": "FP16",
+    "vae": "FP32",
+    "size": [
+      512,
+      512
+    ],
+    "output": "RGB PNG reload",
+    "watermark_retries": 0
+  },
+  "calibration": {
+    "threshold": 36,
+    "target": 0.002,
+    "comparison": ">=",
+    "domains": {
+      "natural": {
+        "threshold": 36,
+        "n": 1000,
+        "rank": 999,
+        "observed_fpr": 0.0
+      },
+      "generated": {
+        "threshold": 36,
+        "n": 1000,
+        "rank": 999,
+        "observed_fpr": 0.0
+      }
+    },
+    "method": "max_of_domain_split_conformal_integer_thresholds",
+    "scope": "Marginal per calibration domain under exchangeability; no guarantee after attacks"
+  },
+  "measurement": {
+    "bits": "logit > 0; detect iff max 48-bit agreement over 3 keys >=36",
+    "Y": "detect AND unique highest key equals assigned key AND all first 32 bits correct; all ordinary failures remain in denominator",
+    "false_accept": "detect AND unique winner AND all first 32 match that winner, reported separately from detection FPR",
+    "quality": "unrounded mean of per-PNG PSNR RGB and LPIPS VGG before transformation vs unmarked original",
+    "untransformed": "10*success >= 9*N; sensitivity only 20*success >= 19*N; 50*absolute paired count gap <= N",
+    "FPR": "2 domains x 4 conditions. One-sided CP upper <=0.01 per relevant cell, alpha=0.003125; no pooling",
+    "natural_errors_max": 7,
+    "generated_errors_max": 30,
+    "inference": "same-source contrasts, key-stratified equal weights; df 1613, two-sided family alpha .025/5. Same-source aggregation before SE. J-R projection [LJ-UR,UJ-LR].",
+    "constraints": "Check common integrity, then per-arm eligibility, pair gaps and relevant FPR, then interval. Report violations and raw effects. No retuning."
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "diffusers": "0.31.0",
+    "Pillow": "13.0.0",
+    "lpips": "0.1.4",
+    "psutil": "7.2.2",
+    "cuda": "12.8",
+    "libjpeg": "8.0",
+    "gpu": "NVIDIA GeForce RTX 5080"
+  },
+  "generator": "stabilityai/stable-diffusion-2-1-base",
+  "model_sha256": "88ecb782561455673c4b78d05093494b9c539fc6bfc08f3a9a4a0dd7b0b10f36",
+  "extractor_sha256": "77cd0a2040b9391233bbcd79c1adf00816b196089cbb844da40035f854637a04",
+  "optimizer": {
+    "lr": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "amsgrad": false,
+    "foreach": false,
+    "fused": false,
+    "capturable": false,
+    "maximize": false,
+    "differentiable": false
+  },
+  "gradient_clip_norm": 1,
+  "protocol_sha256": "40b7cf7477ccfe76ed8de775d50c544c406c068238caa66e3cab4a8ec63ac603",
+  "seed_base_generation": 20461009
+}

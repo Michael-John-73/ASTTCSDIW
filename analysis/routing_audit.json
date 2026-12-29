@@ -1,0 +1,307 @@
+{
+  "guidance": {
+    "bridge_counts": [
+      323,
+      -8,
+      -9,
+      15
+    ],
+    "delta_H0_minus_G0_resize": 8,
+    "H0_only": 29,
+    "G0_only": 21,
+    "abs_H0_G1_clean_rate": 0.006195786864931847,
+    "abs_H0_G1_psnr_db": 0.6999253070913436,
+    "abs_H0_G1_lpips": 0.008601489757872019
+  },
+  "descriptive": {
+    "branch_pp_unadjusted95": {
+      "G0": [
+        2.106567534,
+        1.835383221,
+        2.377751847
+      ],
+      "H1": [
+        0.103263114,
+        -0.119005389,
+        0.325531618
+      ]
+    },
+    "matching_hoeffding_unadjusted95_pp": [
+      4.029479394,
+      9.234093969
+    ]
+  },
+  "scope": "Descriptive reanalysis. The inferential decisions are unchanged.",
+  "order": [
+    "jpeg",
+    "resize",
+    "combined"
+  ],
+  "registered": [
+    "G1",
+    "G0",
+    "H1"
+  ],
+  "reference": "G1",
+  "by_key": {
+    "0": {
+      "n": 1614,
+      "fixed": 2630,
+      "permutations": {
+        "G1/G0/H1": 2744,
+        "G1/H1/G0": 2357,
+        "G0/G1/H1": 2261,
+        "G0/H1/G1": 2263,
+        "H1/G1/G0": 2364,
+        "H1/G0/G1": 2753
+      },
+      "planned": 2744,
+      "independent_pct": 50.743494424,
+      "matching_pp": 5.927302767,
+      "mix_pp": -3.572903759,
+      "net_pp": 2.354399009,
+      "branch": {
+        "G0": {
+          "won": 128,
+          "lost": 8,
+          "net": 120
+        },
+        "H1": {
+          "won": 51,
+          "lost": 57,
+          "net": -6
+        }
+      },
+      "lower_counts_forward_losses": [
+        396,
+        122,
+        51
+      ]
+    },
+    "1": {
+      "n": 1614,
+      "fixed": 1757,
+      "permutations": {
+        "G1/G0/H1": 1899,
+        "G1/H1/G0": 1377,
+        "G0/G1/H1": 1217,
+        "G0/H1/G1": 1192,
+        "H1/G1/G0": 1363,
+        "H1/G0/G1": 1860
+      },
+      "planned": 1899,
+      "independent_pct": 30.662260774,
+      "matching_pp": 8.557070081,
+      "mix_pp": -5.624397632,
+      "net_pp": 2.932672449,
+      "branch": {
+        "G0": {
+          "won": 154,
+          "lost": 29,
+          "net": 125
+        },
+        "H1": {
+          "won": 56,
+          "lost": 39,
+          "net": 17
+        }
+      },
+      "lower_counts_forward_losses": [
+        563,
+        151,
+        56
+      ]
+    },
+    "2": {
+      "n": 1614,
+      "fixed": 2321,
+      "permutations": {
+        "G1/G0/H1": 2386,
+        "G1/H1/G0": 2141,
+        "G0/G1/H1": 1878,
+        "G0/H1/G1": 1877,
+        "H1/G1/G0": 2109,
+        "H1/G0/G1": 2353
+      },
+      "planned": 2386,
+      "independent_pct": 43.866171004,
+      "matching_pp": 5.410987195,
+      "mix_pp": -4.068566708,
+      "net_pp": 1.342420487,
+      "branch": {
+        "G0": {
+          "won": 83,
+          "lost": 22,
+          "net": 61
+        },
+        "H1": {
+          "won": 36,
+          "lost": 32,
+          "net": 4
+        }
+      },
+      "lower_counts_forward_losses": [
+        470,
+        74,
+        36
+      ]
+    },
+    "all": {
+      "n": 4842,
+      "fixed": 6708,
+      "permutations": {
+        "G1/G0/H1": 7029,
+        "G1/H1/G0": 5875,
+        "G0/G1/H1": 5356,
+        "G0/H1/G1": 5332,
+        "H1/G1/G0": 5836,
+        "H1/G0/G1": 6966
+      },
+      "planned": 7029,
+      "independent_pct": 41.757308734,
+      "matching_pp": 6.631786681,
+      "mix_pp": -4.421956033,
+      "net_pp": 2.209830648,
+      "branch": {
+        "G0": {
+          "won": 365,
+          "lost": 59,
+          "net": 306
+        },
+        "H1": {
+          "won": 143,
+          "lost": 128,
+          "net": 15
+        }
+      },
+      "lower_counts_forward_losses": [
+        1429,
+        347,
+        143
+      ]
+    }
+  },
+  "delta_from_G1": {
+    "G1": [
+      0,
+      0,
+      0
+    ],
+    "G0": [
+      -1367,
+      306,
+      -824
+    ],
+    "H1": [
+      -48,
+      -9,
+      15
+    ]
+  },
+  "fh1": {
+    "swap_pp": 16.945477076,
+    "matching_pp": 8.472738538,
+    "projected_pp": [
+      7.704486920851231,
+      9.24099015473737
+    ],
+    "versus_H1_pp": 3.335398596
+  },
+  "clean_means_each_permutation": {
+    "clean_rate": 0.9454770755885997,
+    "psnr_db": 31.868698020351896,
+    "lpips": 0.051278185565024614
+  },
+  "independent_error_scenarios": {
+    "G0/H1/G1": {
+      "all_wrong_delta": -1376.0,
+      "gain80_pp": -0.12666942,
+      "zero_pct": 81.084266352
+    },
+    "H1/G1/G0": {
+      "all_wrong_delta": -872.0,
+      "gain80_pp": 0.567258709,
+      "zero_pct": 73.093042749
+    },
+    "symmetric": {
+      "all_wrong_delta": -1124.0,
+      "gain80_pp": 0.220294644,
+      "zero_pct": 77.785467128
+    },
+    "free_shares_worst": {
+      "all_wrong_delta": -2200.0,
+      "gain80_pp": -1.261186837,
+      "zero_pct": 87.266957557
+    },
+    "free_shares_best": {
+      "all_wrong_delta": -48.0,
+      "gain80_pp": 1.701776126,
+      "zero_pct": 13.008130081
+    }
+  },
+  "dependent_witness": {
+    "errors_per_route": 107,
+    "errors_per_route_by_key": [
+      36,
+      36,
+      35
+    ],
+    "zero_pct": 97.790169352,
+    "assumption": "Outcome-dependent errors, empirical. Equal counts, not equal clean quality."
+  },
+  "branch_costs": [
+    {
+      "choices": "G1/G1/G1",
+      "fits": 3,
+      "hits": 6708,
+      "rate_pct": 46.179264767,
+      "seconds": 922.4810389990453,
+      "GiB": 0.5530958510935307
+    },
+    {
+      "choices": "G1/G0/G1",
+      "fits": 6,
+      "hits": 7014,
+      "rate_pct": 48.285832301,
+      "seconds": 1699.471778899664,
+      "GiB": 1.1061917021870613
+    },
+    {
+      "choices": "G1/G1/H1",
+      "fits": 6,
+      "hits": 6723,
+      "rate_pct": 46.282527881,
+      "seconds": 1744.9824095983058,
+      "GiB": 1.1061917021870613
+    },
+    {
+      "choices": "G1/G0/H1",
+      "fits": 9,
+      "hits": 7029,
+      "rate_pct": 48.389095415,
+      "seconds": 2521.9731494989246,
+      "GiB": 1.659287553280592
+    },
+    {
+      "choices": "H1/H0/H1",
+      "fits": 6,
+      "hits": 6989,
+      "rate_pct": 48.11372711,
+      "seconds": 1580.4055932988413,
+      "GiB": 1.1061917021870613
+    },
+    {
+      "choices": "G1/H0/G1",
+      "fits": 6,
+      "hits": 7022,
+      "rate_pct": 48.340905962,
+      "seconds": 1680.385261698626,
+      "GiB": 1.1061917021870613
+    }
+  ],
+  "development_gain_pp": {
+    "jpeg": 0,
+    "resize": 12,
+    "combined": 2
+  }
+}

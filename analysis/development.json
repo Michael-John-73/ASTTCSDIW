@@ -1,0 +1,109 @@
+{
+  "pre_embedding": true,
+  "panel": "B",
+  "key": 0,
+  "development_only": true,
+  "ranking": [
+    "G1",
+    "H1",
+    "U1",
+    "G0",
+    "H0",
+    "U0"
+  ],
+  "average_pp": {
+    "U0": 40.666666666666664,
+    "H0": 45.333333333333336,
+    "G0": 45.666666666666664,
+    "U1": 46.0,
+    "H1": 52.666666666666664,
+    "G1": 53.0
+  },
+  "route_rankings": {
+    "jpeg": [
+      "G1",
+      "H1",
+      "U1",
+      "G0",
+      "H0",
+      "U0"
+    ],
+    "resize": [
+      "G0",
+      "H0",
+      "U0",
+      "G1",
+      "H1",
+      "U1"
+    ],
+    "combined": [
+      "H1",
+      "G1",
+      "U1",
+      "H0",
+      "G0",
+      "U0"
+    ]
+  },
+  "policy": {
+    "jpeg": "G1",
+    "resize": "G0",
+    "combined": "H1"
+  },
+  "constant": "G1",
+  "fixed_pp": 53.0,
+  "selected_pp": 57.666666666666664,
+  "gain_pp": 4.666666666666667,
+  "gain_by_route_pp": {
+    "jpeg": 0,
+    "resize": 12,
+    "combined": 2
+  },
+  "q_sensitivity": [
+    {
+      "q": "0",
+      "exact_gain_pp": "-37/6",
+      "gain_pp": -6.166666666666667,
+      "expected_pp": 46.833333333333336,
+      "independent_gain_pp": -6.166666666666665
+    },
+    {
+      "q": "1/3",
+      "exact_gain_pp": "-23/9",
+      "gain_pp": -2.5555555555555554,
+      "expected_pp": 50.44444444444444,
+      "independent_gain_pp": -2.5555555555555545
+    },
+    {
+      "q": "1/2",
+      "exact_gain_pp": "-3/4",
+      "gain_pp": -0.75,
+      "expected_pp": 52.25,
+      "independent_gain_pp": -0.7499999999999983
+    },
+    {
+      "q": "3/5",
+      "exact_gain_pp": "1/3",
+      "gain_pp": 0.3333333333333333,
+      "expected_pp": 53.333333333333336,
+      "independent_gain_pp": 0.3333333333333349
+    },
+    {
+      "q": "4/5",
+      "exact_gain_pp": "5/2",
+      "gain_pp": 2.5,
+      "expected_pp": 55.5,
+      "independent_gain_pp": 2.500000000000002
+    },
+    {
+      "q": "1",
+      "exact_gain_pp": "14/3",
+      "gain_pp": 4.666666666666667,
+      "expected_pp": 57.666666666666664,
+      "independent_gain_pp": 4.666666666666669
+    }
+  ],
+  "break_even": "37/65",
+  "positive_point_estimate": true,
+  "larger_than_5pp": false
+}

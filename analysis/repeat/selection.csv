@@ -1,0 +1,6 @@
+﻿s,reference,available,all_unique,reference_all_unique,chosen_match,all_strict_match,all_in_tops,constant_winners,constant_assigned,constant_reference,constant_strict_match,jpeg_winners,jpeg_assigned,jpeg_reference,jpeg_strict_match,resize_winners,resize_assigned,resize_reference,resize_strict_match,combined_winners,combined_assigned,combined_reference,combined_strict_match
+0,paper,True,False,True,False,False,False,G1,G1,G1,True,G1,G1,G1,True,H0/G0,H0,G0,False,G1,G1,H1,False
+1,paper,True,False,True,False,False,True,G1,G1,G1,True,H1/G1,H1,G1,False,H0/G0,H0,G0,False,H1,H1,H1,True
+1,S0,True,False,False,False,False,False,G1,G1,G1,True,H1/G1,H1,G1,False,H0/G0,H0,H0,False,H1,H1,G1,False
+2,paper,True,False,True,False,False,False,G1,G1,G1,True,G1,G1,G1,True,H0/G0,H0,G0,False,G1,G1,H1,False
+2,S0,True,False,False,True,False,True,G1,G1,G1,True,G1,G1,G1,True,H0/G0,H0,H0,False,G1,G1,G1,True

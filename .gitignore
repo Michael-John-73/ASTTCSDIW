@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+outputs/
+*.pt
+*.safetensors
+*.jsonl
+inputs/
+rendered/
+weights/
+*.ptl
+*.ckpt
+signatures.json

@@ -1,0 +1,46 @@
+{
+  "scope": "Supplementary sensitivity check. Original S0 fitted weights, H0 vs H1. No training or selection. Secondary, separate from the original inferential family.",
+  "fixed_before_readout": "2026-12-30T06:01:25.364229+09:00",
+  "protocol_sha256": "40b7cf7477ccfe76ed8de775d50c544c406c068238caa66e3cab4a8ec63ac603",
+  "archive_sha256": "20836b65d6a3f8f076c7b1ff7c56e71be8c11258afe164657fce9ded37b7c1bd",
+  "extractor_sha256": "77cd0a2040b9391233bbcd79c1adf00816b196089cbb844da40035f854637a04",
+  "arms": [
+    "H0",
+    "H1"
+  ],
+  "routes": [
+    "JPEG Q70 subsampling 2",
+    "bicubic 512 to 384 to 512"
+  ],
+  "gate": {
+    "id_bits": 32,
+    "bits": 48,
+    "threshold": 36,
+    "clean": 0.9,
+    "sensitivity_only": 0.95,
+    "psnr_db_min": 30,
+    "lpips_max": 0.1,
+    "abs_match": [
+      0.02,
+      1,
+      0.01
+    ],
+    "FPR_upper_max": 0.01,
+    "FPR_alpha": 0.025,
+    "cells": 8,
+    "effect_alpha": 0.025,
+    "intervals": 5,
+    "margin": 0.05,
+    "failure_scope": "affected comparison only except common integrity failures",
+    "technical_missing": "HOLD"
+  },
+  "assign": "same positive source and fixed key as original",
+  "n_per_stratum": 1614,
+  "natural": 1783,
+  "generated": 4842,
+  "threshold": 36,
+  "decision": "Require original S0 H0 H1 constraints and all four new one-sided CP bounds <= 1%. Separately, J70 lower > 5 pp and R75 upper < -5 pp; both required. Direction judged separately. Same per-contrast 99.5% intervals and per-cell alpha 0.003125 as in main study. No joint inference with original endpoints.",
+  "quality": "reuse untransformed PSNR, LPIPS and clean for original H0/H1",
+  "new_assessments": 32618,
+  "reader_batch": 4
+}

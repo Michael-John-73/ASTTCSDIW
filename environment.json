@@ -1,0 +1,32 @@
+{
+  "python": "3.12.10",
+  "system": "Windows",
+  "study": {
+    "torch": "2.11.0+cu128",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "diffusers": "0.31.0",
+    "Pillow": "13.0.0",
+    "lpips": "0.1.4",
+    "psutil": "7.2.2",
+    "cuda": "12.8",
+    "libjpeg": "8.0",
+    "gpu": "NVIDIA GeForce RTX 5080"
+  },
+  "analysis": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.9.2"
+  },
+  "model": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "transformers": "4.46.3",
+    "diffusers": "0.31.0",
+    "safetensors": "0.8.0",
+    "lpips": "0.1.4",
+    "Pillow": "13.0.0"
+  },
+  "verification": "scripts/verify_release.py",
+  "source": "requirements.txt and method/requirements-model.txt"
+}
