@@ -28,7 +28,7 @@ Run from the project root. Use a fresh output directory. Without `--output` the 
 
 ## 3. What the verifier recomputes
 
-The repository and the archive named `ASTTCSDIW_Zenodo.zip` share one layout. Every path below starts at the directory containing README.md. The earlier deposit at [Zenodo](https://doi.org/10.5281/zenodo.25738909) predates the strength follow-up. For the complete analysis, use this release.
+The paths below start at the project root in this repository and in the accompanying `ASTTCSDIW_Zenodo.zip`. The [cited Zenodo release](https://doi.org/10.5281/zenodo.25738909) includes the [scores](strength/scores.npz) and [analysis code](strength/analyze.py) for Supplementary Table S4. It uses earlier table numbers. In that release, the results for the current Table 5 are in [analysis/secondary_checks.json](analysis/secondary_checks.json). This repository also provides a [Table 5 CSV](tables/table5_secondary.csv).
 
 | Article item | Data | Executable |
 |---|---|---|

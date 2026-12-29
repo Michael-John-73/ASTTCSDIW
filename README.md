@@ -90,9 +90,11 @@ At fixed decoder use, matching decoders to routes gained 6.63 points over the si
 | Forward, 80% | −38.8 | −0.267 | −0.559 | +0.024 |
 | Reverse, 80% | +77.6 | +0.534 | +0.256 | +0.813 |
 
+With known routes, allocating the second decoder to resizing alone recovered 291 more identifiers. At 80% forecast accuracy, the estimated difference changed sign with the direction of the errors. The forward interval included zero.
+
 <img src="figures/fig3.png" alt="Figure 3. Modeled gain over the fixed decoder as a function of forecast accuracy." width="60%">
 
-**Figure 3.** With perfectly known routes, the resize specialist was preferable. At the same forecast accuracy, changing the direction of mistakes could reverse the estimated preference. These are calculated scenarios. No live predictor was measured.
+**Figure 3.** With equally frequent routes and symmetric forecast errors, the selected policy breaks even with fixed G1 at 77.79% forecast accuracy. With perfect forecasts, it gains 2.21 percentage points in exact recovery. These are modeled estimates. We did not evaluate a route classifier.
 
 ![Figure 4. Source–route recoveries gained and lost under fixed and reselected assignments across the three orders.](figures/fig4.png)
 
