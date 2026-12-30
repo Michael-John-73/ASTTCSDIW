@@ -28,7 +28,7 @@ Run from the project root. Use a fresh output directory. Without `--output` the 
 
 ## 3. What the verifier recomputes
 
-The paths below start at the project root in this repository and in the accompanying `ASTTCSDIW_Zenodo.zip`. The [cited Zenodo release](https://doi.org/10.5281/zenodo.25738909) includes the [scores](strength/scores.npz) and [analysis code](strength/analyze.py) for Supplementary Table S4. It uses earlier table numbers. In that release, the results for the current Table 5 are in [analysis/secondary_checks.json](analysis/secondary_checks.json). This repository also provides a [Table 5 CSV](tables/table5_secondary.csv).
+This repository and the [Zenodo archive](https://doi.org/10.5281/zenodo.25738909) use the same table and figure numbers as the article. All paths are relative to the project root. Table 5 is available as [analysis results](analysis/secondary_checks.json) and a [CSV file](tables/table5_secondary.csv). [Table 9B](tables/table9B_equal_storage.csv) compares policies with equal storage. Supplementary Table S4 uses the [scores](strength/scores.npz) and [analysis code](strength/analyze.py) in `strength/`.
 
 | Article item | Data | Executable |
 |---|---|---|
@@ -46,7 +46,7 @@ The paths below start at the project root in this repository and in the accompan
 | Table S3, matching components | analysis/repeat/data.npz | analysis/route_detail.py |
 | Table S4, milder settings | strength/scores.npz, analysis/repeat/data.npz | strength/analyze.py |
 
-The secondary comparisons moved from Table 9 to Table 5. The former Tables 5–8 are now Tables 6–9. The linked CSV extracts use the current numbering. These edits leave the paired outcomes, estimates, intervals and decisions unchanged. The primary analysis used S0. The two other training orders, S1 and S2, reused the same sources. Table S4 only concerns S0.
+The primary analysis used training order S0. The two refits, S1 and S2, reused the same sources. Table S4 reports results for S0 only.
 
 Figure 1 is an explanatory diagram. The check reconstructs its counts. Figures 2, 3 and 4 are replotted from numerical records. See [the data dictionary](analysis/RECORDS.md) and [software information](environment.json). The following command prints only the additional analysis.
 
